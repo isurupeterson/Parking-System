@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPark | Smart Parking Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay active">
+        <div class="login-box glass-panel">
+            <div class="brand login-brand">
+                <div class="brand-icon"><i class="fa-solid fa-car-side"></i></div>
+                <h1>NexPark</h1>
+            </div>
+            <h2>Admin Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="glass-input" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="glass-input" placeholder="Enter password" required>
+                </div>
+                <div id="loginError" class="error-message" style="display: none;">
+                    <i class="fa-solid fa-circle-exclamation"></i> Invalid username or password.
+                </div>
+                <button type="submit" class="btn btn-primary login-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-car-side"></i></div>
+                <h1>NexPark</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item" data-view="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="details">
+                        <span class="name">Admin User</span>
+                        <span class="role">System Manager</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 16px;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Overview</h2>
+                <button id="checkInBtn" class="btn btn-primary pulse-btn">
+                    <i class="fa-solid fa-plus"></i> Check In Vehicle
+                </button>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="view active">
+                <!-- Stats Row -->
+                <div class="stats-container">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon blue"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="stat-details">
+                            <h3>Total Spots</h3>
+                            <p id="totalSpotsStat">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon green"><i class="fa-solid fa-check-circle"></i></div>
+                        <div class="stat-details">
+                            <h3>Available</h3>
+                            <p id="availableSpotsStat">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon red"><i class="fa-solid fa-car"></i></div>
+                        <div class="stat-details">
+                            <h3>Occupied</h3>
+                            <p id="occupiedSpotsStat">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon purple"><i class="fa-solid fa-crown"></i></div>
+                        <div class="stat-details">
+                            <h3>VIP Available</h3>
+                            <p id="vipAvailableStat">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parking Grid -->
+                <div class="parking-section glass-panel">
+                    <div class="section-header">
+                        <h3>Parking Lot Status</h3>
+                        <div class="legend">
+                            <span class="legend-item"><span class="dot available"></span> Available</span>
+                            <span class="legend-item"><span class="dot occupied"></span> Occupied</span>
+                            <span class="legend-item"><span class="dot vip"></span> VIP</span>
+                            <span class="legend-item"><span class="dot handicap"></span> Accessible</span>
+                        </div>
+                    </div>
+                    <div class="parking-grid" id="parkingGrid">
+                        <!-- Dynamic content injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- History View -->
+            <div id="historyView" class="view">
+                <div class="glass-panel">
+                    <div class="section-header">
+                        <h3>Recent Transactions</h3>
+                        <button id="clearHistoryBtn" class="btn btn-secondary btn-sm">Clear History</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>License Plate</th>
+                                    <th>Spot</th>
+                                    <th>Type</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Status</th>
+                                    <th>Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Dynamic content injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings View -->
+            <div id="settingsView" class="view">
+                <div class="glass-panel settings-panel">
+                    <h3>System Settings</h3>
+                    <p>Configure pricing and capacity.</p>
+                    <div class="form-group">
+                        <label>Base Hourly Rate ($)</label>
+                        <input type="number" id="baseRateInput" value="5" class="glass-input">
+                    </div>
+                    <div class="form-group">
+                        <label>VIP Hourly Rate ($)</label>
+                        <input type="number" id="vipRateInput" value="10" class="glass-input">
+                    </div>
+                    <button class="btn btn-primary" onclick="alert('Settings saved successfully!')">Save Changes</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Check In Modal -->
+    <div id="checkInModal" class="modal-overlay">
+        <div class="modal glass-panel">
+            <div class="modal-header">
+                <h3>Check In Vehicle</h3>
+                <button class="close-btn" id="closeCheckIn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="checkInForm" class="modal-body">
+                <div class="form-group">
+                    <label for="licensePlate">License Plate</label>
+                    <input type="text" id="licensePlate" class="glass-input" placeholder="e.g. ABC-1234" required>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type</label>
+                    <select id="vehicleType" class="glass-input">
+                        <option value="Car">Car</option>
+                        <option value="Bike">Bike</option>
+                        <option value="Three Wheeler">Three Wheeler</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="spotType">Spot Preference</label>
+                    <select id="spotType" class="glass-input">
+                        <option value="regular">Regular</option>
+                        <option value="vip">VIP</option>
+                        <option value="handicap">Accessible</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="spotSelect">Assign Spot</label>
+                    <select id="spotSelect" class="glass-input" required>
+                        <!-- Dynamic options -->
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelCheckIn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Confirm Check In</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Check Out Modal -->
+    <div id="checkOutModal" class="modal-overlay">
+        <div class="modal glass-panel">
+            <div class="modal-header">
+                <h3>Check Out Vehicle</h3>
+                <button class="close-btn" id="closeCheckOut"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="checkout-details">
+                    <div class="detail-row">
+                        <span>License Plate:</span>
+                        <strong id="coLicensePlate">---</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Spot:</span>
+                        <strong id="coSpotId">---</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Duration:</span>
+                        <strong id="coDuration">---</strong>
+                    </div>
+                    <div class="detail-row total-fee">
+                        <span>Total Fee:</span>
+                        <strong id="coFee" class="highlight-text">$0.00</strong>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelCheckOut">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-danger" id="confirmCheckOut">Process Payment & Check Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
